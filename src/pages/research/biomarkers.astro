@@ -65,7 +65,7 @@ const papers = {
 };
 
 // Four main techniques. Publications appear immediately after each introduction.
-// Text here is plain text; add or edit paragraphs inside each introduction array.
+// Edit paragraphs inside each introduction array. Wrap words in **double asterisks** for bold.
 const techniques = [
   {
     id: 'ihc',
@@ -155,7 +155,15 @@ const techniques = [
     <section class="rd-section" id={technique.id} aria-labelledby={`${technique.id}-heading`}>
       <p class="eyebrow">BIOMARKER TECHNIQUES <span aria-hidden="true">·</span> {technique.number}</p>
       <h2 id={`${technique.id}-heading`}>{technique.title}</h2>
-      {technique.introduction.map((paragraph) => <p>{paragraph}</p>)}
+      {technique.introduction.map((paragraph) => (
+        <p>
+          {paragraph.split(/(\*\*[^*]+\*\*)/g).map((part) =>
+            part.startsWith('**') && part.endsWith('**')
+              ? <strong>{part.slice(2, -2)}</strong>
+              : part
+          )}
+        </p>
+      ))}
 
       <div class="bm-related">
         <p class="bm-reference-label">
@@ -172,8 +180,6 @@ const techniques = [
               </p>
               <p class="bm-paper-links">
                 <a href={`https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/`}>PMID: {paper.pmid}</a>
-                  </>
-                )}
               </p>
             </li>
           ))}
