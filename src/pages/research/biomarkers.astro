@@ -10,7 +10,7 @@ const papers = {
     authors: 'Feng T. et al.',
     journal: 'Journal of Clinical Investigation',
     // Online publication: December 2025. Journal issue: January 2026.
-    year: '2026',
+    year: '2025',
     url: 'https://doi.org/10.1172/JCI196495',
     pmid: '41343245',
   },
@@ -45,7 +45,6 @@ const papers = {
     year: '2019',
     url: 'https://doi.org/10.1016/j.eururo.2019.03.011',
     pmid: '30910347',
-    correctionUrl: 'https://doi.org/10.1016/j.eururo.2025.04.022',
   },
   dnascope: {
     title: 'CRISPR screens reveal genetic determinants of PARP inhibitor sensitivity and resistance in prostate cancer',
@@ -74,7 +73,7 @@ const techniques = [
     number: '01',
     title: 'Immunohistochemistry (IHC)',
     introduction: [
-      'Immunohistochemistry uses antibodies to visualize selected proteins in tissue. By examining staining intensity, cellular location and the proportion of positive cells, we study how protein expression varies across tumour regions and disease states. Working with pathologists, we relate these patterns to tumour characteristics and clinical features.',
+      'Immunohistochemistry uses antibodies to visualize selected proteins in tissue. By examining staining intensity, cellular location and the proportion of positive cells, we study how protein expression varies across tumor regions and disease states. Working with pathologists, we relate these patterns to tumor characteristics and clinical features.',
       'Our UGT2B17 study used IHC to compare protein expression in benign prostate, primary prostate cancer and castration-resistant disease, connecting tissue-level measurements with research into treatment resistance.',
     ],
     publications: [papers.ugt2b17],
@@ -85,7 +84,7 @@ const techniques = [
     number: '02',
     title: 'Protein–protein interactions',
     introduction: [
-      'Proteins act through molecular partnerships. We combine proximity ligation assays (PLA), co-immunoprecipitation (co-IP), immunoblotting and mass spectrometry to investigate these associations. PLA reveals close proximity in cells or tissue, while co-IP examines proteins within the same complex. Purified-protein binding experiments can help establish whether an interaction is direct.',
+      'Proteins act through molecular partnerships. We combine **proximity ligation assays (PLA), co-immunoprecipitation (co-IP), immunoblotting and mass spectrometry** to investigate these associations. PLA reveals close proximity in cells or tissue, while co-IP examines proteins within the same complex. Purified-protein binding experiments can help establish whether an interaction is direct.',
       'Our UGT2B17 work investigated protein associations involved in stress responses and signalling, including UGT2B17–Src proximity in prostate tissue. Our collaborative EZH2 study examined the EZH2–fibrillarin interaction using PLA and biochemical assays, connecting protein interactions with RNA modification and translation.',
     ],
     publications: [papers.ugt2b17, papers.ezh2],
@@ -96,8 +95,8 @@ const techniques = [
     number: '03',
     title: 'RNA splicing and expression',
     introduction: [
-      'Alternative splicing allows a gene to produce different RNA messages. We combine RNA in situ hybridization (RISH), transcriptome analysis and targeted RT-PCR or quantitative PCR to study RNA expression and splice variants. RISH locates transcripts within tissue; appropriately validated junction-specific probes can distinguish selected RNA forms while retaining their cellular context.',
-      'Our studies of SRRM4, Bif-1 and BHC80 connect RNA regulation with neuroendocrine prostate cancer. The SRRM4 study used RISH alongside IHC, while the Bif-1 and BHC80 studies investigated how alternative splicing changes tumour-cell behaviour.',
+      'Alternative splicing allows a gene to produce different RNA messages. We combine **RNA in situ hybridization (RISH), transcriptome analysis and targeted RT-PCR** to study RNA expression and splice variants. RISH locates transcripts within tissue; appropriately validated junction-specific probes can distinguish selected RNA forms while retaining their cellular context.',
+      'Our studies of SRRM4, Bif-1 and BHC80 connect RNA regulation with neuroendocrine prostate cancer. The SRRM4 study used RISH alongside IHC, while the Bif-1 and BHC80 studies investigated how alternative splicing changes tumor-cell behaviour.',
     ],
     publications: [papers.srrm4, papers.bif1, papers.bhc80],
   },
@@ -107,9 +106,8 @@ const techniques = [
     number: '04',
     title: 'DNA Scope and genomic alterations',
     introduction: [
-      'DNAscope is a chromogenic DNA in situ hybridization technique that visualizes selected genomic regions within tissue. Target and reference probes allow assessment of gene copy-number loss or deletion, copy-number gain or amplification, and, with appropriate probe designs, selected rearrangements. These measurements preserve the location of altered cells within the tumour.',
+      '**DNA scope** is a chromogenic DNA in situ hybridization technique that visualizes selected genomic regions within tissue. Target and reference probes allow assessment of gene copy-number loss or deletion, copy-number gain or amplification, and, with appropriate probe designs, selected rearrangements. These measurements preserve the location of altered cells within the tumor.',
       'In our collaborative PARP-inhibitor study, DNAscope was used to examine MMS22L deletion in prostate cancer tissue microarrays, linking genomic alterations with research into treatment sensitivity and resistance.',
-      'Point mutations require separately validated mutation-specific testing or sequencing; copy-number measurements alone do not identify these sequence changes.',
     ],
     publications: [papers.dnascope],
   },
@@ -125,7 +123,7 @@ const techniques = [
   title="Biomarkers."
   accent="Reading the signals."
   description="We combine immunohistochemistry, protein-interaction studies, RNA splicing analysis and DNA in situ assays to investigate biomarkers of prostate cancer progression and treatment response."
-  question="What can the molecular signals in a tumour tell us about how the disease is changing?"
+  question="What can the molecular signals in a tumor tell us about how the disease is changing?"
   keywords={['Molecular pathology', 'Protein interactions', 'RNA and DNA biomarkers']}
   sections={[
     { id: 'overview', label: 'Overview' },
@@ -142,12 +140,12 @@ const techniques = [
     <p>
       A biomarker is a measurable characteristic that can provide information about a
       biological process or disease. In prostate cancer, changes in RNA, proteins and
-      DNA may help reveal how a tumour is behaving and how it is adapting to treatment.
+      DNA may help reveal how a tumor is behaving and how it is adapting to treatment.
     </p>
     <p>
       We connect molecular biology with pathology to investigate these signals.
       Through collaborations with pathologists in Canada and the United States, we
-      examine molecular events within individual tumour cells and relate them to
+      examine molecular events within individual tumor cells and relate them to
       clinical and pathological features. This approach preserves the tissue context
       that can be lost when measurements are averaged across a whole sample.
     </p>
@@ -174,10 +172,6 @@ const techniques = [
               </p>
               <p class="bm-paper-links">
                 <a href={`https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/`}>PMID: {paper.pmid}</a>
-                {'correctionUrl' in paper && (
-                  <>
-                    <span aria-hidden="true"> · </span>
-                    <a href={paper.correctionUrl}>Published correction (2025)</a>
                   </>
                 )}
               </p>
@@ -236,8 +230,8 @@ const techniques = [
       value must be assessed for a clearly defined use.
     </p>
     <ul class="rd-questions">
-      <li>Which signals distinguish different tumour states or stages of progression?</li>
-      <li>Can RNA or protein changes help identify how a tumour is responding to treatment?</li>
+      <li>Which signals distinguish different tumor states or stages of progression?</li>
+      <li>Can RNA or protein changes help identify how a tumor is responding to treatment?</li>
       <li>How can tissue-based and circulating measurements complement one another?</li>
     </ul>
     <a class="inline-link" href={`${base}publications/`}>
