@@ -1,48 +1,117 @@
 ---
 import ResearchLayout from '../../layouts/ResearchLayout.astro';
 
-const publications = [
-  {
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+
+// Update citation details here. Each technique selects its papers below.
+const papers = {
+  ugt2b17: {
     title: 'Noncanonical functions of UGT2B17 promote castration-resistant prostate cancer progression',
     authors: 'Feng T. et al.',
-    journal: 'The Journal of clinical investigation',
-    year: '2025',
+    journal: 'Journal of Clinical Investigation',
+    // Online publication: December 2025. Journal issue: January 2026.
+    year: '2026',
     url: 'https://doi.org/10.1172/JCI196495',
+    pmid: '41343245',
   },
-  {
+  ezh2: {
     title: "A PRC2-independent function for EZH2 in regulating rRNA 2'-O methylation and IRES-dependent translation",
-    authors: 'Yi J. et al.',
-    journal: 'Nature cell biology',
+    authors: 'Yi Y. et al.',
+    journal: 'Nature Cell Biology',
     year: '2021',
     url: 'https://doi.org/10.1038/s41556-021-00653-6',
+    pmid: '33795875',
   },
-  {
+  srrm4: {
     title: 'SRRM4 gene expression correlates with neuroendocrine prostate cancer',
     authors: 'Li Y. et al.',
     journal: 'The Prostate',
     year: '2019',
     url: 'https://doi.org/10.1002/pros.23715',
+    pmid: '30155992',
   },
-  {
+  bif1: {
     title: 'Roles of Alternative RNA Splicing of the Bif-1 Gene by SRRM4 During the Development of Treatment-induced Neuroendocrine Prostate Cancer',
     authors: 'Gan Y. et al.',
     journal: 'EBioMedicine',
     year: '2018',
     url: 'https://doi.org/10.1016/j.ebiom.2018.05.002',
+    pmid: '29759485',
   },
-  {
+  bhc80: {
+    title: 'RNA Splicing of the BHC80 Gene Contributes to Neuroendocrine Prostate Cancer Progression',
+    authors: 'Li Y. et al.',
+    journal: 'European Urology',
+    year: '2019',
+    url: 'https://doi.org/10.1016/j.eururo.2019.03.011',
+    pmid: '30910347',
+    correctionUrl: 'https://doi.org/10.1016/j.eururo.2025.04.022',
+  },
+  dnascope: {
+    title: 'CRISPR screens reveal genetic determinants of PARP inhibitor sensitivity and resistance in prostate cancer',
+    authors: 'Tsujino T. et al.',
+    journal: 'Nature Communications',
+    year: '2023',
+    url: 'https://doi.org/10.1038/s41467-023-35880-y',
+    pmid: '36650183',
+  },
+  circar3: {
     title: 'Characterization of a Prostate- and Prostate Cancer-Specific Circular RNA Encoded by the Androgen Receptor Gene',
     authors: 'Luo J. et al.',
     journal: 'Molecular Therapy — Nucleic Acids',
     year: '2019',
     url: 'https://doi.org/10.1016/j.omtn.2019.10.015',
+    pmid: '31760376',
+  },
+};
+
+// Four main techniques. Publications appear immediately after each introduction.
+// Text here is plain text; add or edit paragraphs inside each introduction array.
+const techniques = [
+  {
+    id: 'ihc',
+    label: 'IHC',
+    number: '01',
+    title: 'Immunohistochemistry (IHC)',
+    introduction: [
+      'Immunohistochemistry uses antibodies to visualize selected proteins in tissue. By examining staining intensity, cellular location and the proportion of positive cells, we study how protein expression varies across tumour regions and disease states. Working with pathologists, we relate these patterns to tumour characteristics and clinical features.',
+      'Our UGT2B17 study used IHC to compare protein expression in benign prostate, primary prostate cancer and castration-resistant disease, connecting tissue-level measurements with research into treatment resistance.',
+    ],
+    publications: [papers.ugt2b17],
   },
   {
-    title: 'CRISPR screens reveal genetic determinants of PARP inhibitor sensitivity and resistance in prostate cancer',
-    authors: 'Tsujino T. et al.',
-    journal: 'Nature communications',
-    year: '2023',
-    url: 'https://doi.org/10.1038/s41467-023-35880-y',
+    id: 'protein-interactions',
+    label: 'Protein interactions',
+    number: '02',
+    title: 'Protein–protein interactions',
+    introduction: [
+      'Proteins act through molecular partnerships. We combine proximity ligation assays (PLA), co-immunoprecipitation (co-IP), immunoblotting and mass spectrometry to investigate these associations. PLA reveals close proximity in cells or tissue, while co-IP examines proteins within the same complex. Purified-protein binding experiments can help establish whether an interaction is direct.',
+      'Our UGT2B17 work investigated protein associations involved in stress responses and signalling, including UGT2B17–Src proximity in prostate tissue. Our collaborative EZH2 study examined the EZH2–fibrillarin interaction using PLA and biochemical assays, connecting protein interactions with RNA modification and translation.',
+    ],
+    publications: [papers.ugt2b17, papers.ezh2],
+  },
+  {
+    id: 'rna-splicing',
+    label: 'RNA splicing',
+    number: '03',
+    title: 'RNA splicing and expression',
+    introduction: [
+      'Alternative splicing allows a gene to produce different RNA messages. We combine RNA in situ hybridization (RISH), transcriptome analysis and targeted RT-PCR or quantitative PCR to study RNA expression and splice variants. RISH locates transcripts within tissue; appropriately validated junction-specific probes can distinguish selected RNA forms while retaining their cellular context.',
+      'Our studies of SRRM4, Bif-1 and BHC80 connect RNA regulation with neuroendocrine prostate cancer. The SRRM4 study used RISH alongside IHC, while the Bif-1 and BHC80 studies investigated how alternative splicing changes tumour-cell behaviour.',
+    ],
+    publications: [papers.srrm4, papers.bif1, papers.bhc80],
+  },
+  {
+    id: 'dna-scope',
+    label: 'DNA Scope',
+    number: '04',
+    title: 'DNA Scope and genomic alterations',
+    introduction: [
+      'DNAscope is a chromogenic DNA in situ hybridization technique that visualizes selected genomic regions within tissue. Target and reference probes allow assessment of gene copy-number loss or deletion, copy-number gain or amplification, and, with appropriate probe designs, selected rearrangements. These measurements preserve the location of altered cells within the tumour.',
+      'In our collaborative PARP-inhibitor study, DNAscope was used to examine MMS22L deletion in prostate cancer tissue microarrays, linking genomic alterations with research into treatment sensitivity and resistance.',
+      'Point mutations require separately validated mutation-specific testing or sequencing; copy-number measurements alone do not identify these sequence changes.',
+    ],
+    publications: [papers.dnascope],
   },
 ];
 ---
@@ -55,18 +124,18 @@ const publications = [
   topic="Biomarkers & disease insight"
   title="Biomarkers."
   accent="Reading the signals."
-  description="We study molecular changes in prostate cancer to understand tumour behaviour and investigate candidate biomarkers for disease detection, progression and treatment response."
+  description="We combine immunohistochemistry, protein-interaction studies, RNA splicing analysis and DNA in situ assays to investigate biomarkers of prostate cancer progression and treatment response."
   question="What can the molecular signals in a tumour tell us about how the disease is changing?"
-  keywords={['Molecular pathology', 'Circular RNA', 'Tumour heterogeneity']}
+  keywords={['Molecular pathology', 'Protein interactions', 'RNA and DNA biomarkers']}
   sections={[
     { id: 'overview', label: 'Overview' },
-    { id: 'molecular-pathology', label: 'Molecular pathology' },
+    ...techniques.map(({ id, label }) => ({ id, label })),
     { id: 'circular-rna', label: 'Circular RNA' },
     { id: 'clinical-relevance', label: 'From signal to insight' },
   ]}
-  publications={publications}
+  publications={[]}
 >
-  <!-- Edit the text below to update this page. Use <strong>text</strong> for bold. -->
+  <!-- Retain the two conditional-rendering edits in ResearchLayout described in README.md. -->
   <section class="rd-section" id="overview" aria-labelledby="overview-heading">
     <p class="eyebrow">THE TRANSLATIONAL QUESTION</p>
     <h2 id="overview-heading">Making molecular changes informative.</h2>
@@ -84,30 +153,42 @@ const publications = [
     </p>
   </section>
 
-  <section class="rd-section" id="molecular-pathology" aria-labelledby="pathology-heading">
-    <p class="eyebrow">MOLECULAR PATHOLOGY</p>
-    <h2 id="pathology-heading">Studying signals where they occur.</h2>
-    <p>
-      Tumours contain cells with different molecular characteristics. Our pathology
-      assays help us investigate this diversity at the level of individual cells,
-      connecting the location of a signal with the cells that carry it.
-    </p>
-    <dl class="rd-methods">
-      <div>
-        <dt>Protein proximity — proximity ligation assays (PLA)</dt>
-        <dd>PLA detects close proximity between selected proteins in cells and tissue. With appropriate controls, it supports studies of protein complexes and interactions involved in cancer signalling.</dd>
-      </div>
-      <div>
-        <dt>RNA expression and splicing — RNA in situ hybridization (RISH)</dt>
-        <dd>RNA probes locate selected transcripts within tissue. Carefully designed probes can help distinguish RNA forms, allowing us to study alternative splicing in the context of tumour architecture.</dd>
-      </div>
-      <div>
-        <dt>Genetic alterations — DNA in situ assays</dt>
-        <dd>DNA-based assays, including DNA Scope approaches, allow us to investigate selected genetic alterations within individual cells. The changes that can be measured depend on the probes and assay design.</dd>
-      </div>
-    </dl>
-  </section>
+  {techniques.map((technique) => (
+    <section class="rd-section" id={technique.id} aria-labelledby={`${technique.id}-heading`}>
+      <p class="eyebrow">BIOMARKER TECHNIQUES <span aria-hidden="true">·</span> {technique.number}</p>
+      <h2 id={`${technique.id}-heading`}>{technique.title}</h2>
+      {technique.introduction.map((paragraph) => <p>{paragraph}</p>)}
 
+      <div class="bm-related">
+        <p class="bm-reference-label">
+          {technique.publications.length === 1 ? 'RELATED PUBLICATION' : 'RELATED PUBLICATIONS'}
+        </p>
+        <ul class="bm-reference-list" role="list" aria-label={`Publications related to ${technique.title}`}>
+          {technique.publications.map((paper) => (
+            <li class="bm-reference">
+              <a class="bm-paper-title" href={paper.url}>
+                {paper.title} <span aria-hidden="true">↗</span>
+              </a>
+              <p class="bm-paper-meta">
+                {paper.authors} · <em>{paper.journal}</em> · {paper.year}
+              </p>
+              <p class="bm-paper-links">
+                <a href={`https://pubmed.ncbi.nlm.nih.gov/${paper.pmid}/`}>PMID: {paper.pmid}</a>
+                {'correctionUrl' in paper && (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    <a href={paper.correctionUrl}>Published correction (2025)</a>
+                  </>
+                )}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <!-- Original Circular RNA wording retained; its publication is linked below. -->
   <section class="rd-section" id="circular-rna" aria-labelledby="circrna-heading">
     <p class="eyebrow">RNA-BASED BIOMARKERS</p>
     <h2 id="circrna-heading">Exploring the information carried by circular RNA.</h2>
@@ -126,6 +207,22 @@ const publications = [
         not establish a routine clinical test.
       </p>
     </div>
+    <div class="bm-related">
+      <p class="bm-reference-label">RELATED PUBLICATION</p>
+      <ul class="bm-reference-list" role="list" aria-label="Circular RNA publication">
+        <li class="bm-reference">
+          <a class="bm-paper-title" href={papers.circar3.url}>
+            {papers.circar3.title} <span aria-hidden="true">↗</span>
+          </a>
+          <p class="bm-paper-meta">
+            {papers.circar3.authors} · <em>{papers.circar3.journal}</em> · {papers.circar3.year}
+          </p>
+          <p class="bm-paper-links">
+            <a href={`https://pubmed.ncbi.nlm.nih.gov/${papers.circar3.pmid}/`}>PMID: {papers.circar3.pmid}</a>
+          </p>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <section class="rd-section" id="clinical-relevance" aria-labelledby="relevance-heading">
@@ -143,5 +240,82 @@ const publications = [
       <li>Can RNA or protein changes help identify how a tumour is responding to treatment?</li>
       <li>How can tissue-based and circulating measurements complement one another?</li>
     </ul>
+    <a class="inline-link" href={`${base}publications/`}>
+      Explore more lab publications <span aria-hidden="true">↗</span>
+    </a>
   </section>
 </ResearchLayout>
+
+<style>
+  /* Only the publication blocks need extra styles. ResearchLayout supplies the rest. */
+  .bm-related {
+    margin-top: 24px;
+  }
+
+  .bm-related .bm-reference-label {
+    margin: 0 0 12px;
+    color: var(--accent, #a74c37);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+  }
+
+  .bm-reference-list {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bm-reference-list > .bm-reference {
+    min-width: 0;
+    margin: 0;
+    padding: 18px 22px;
+    border-left: 3px solid var(--accent, #a74c37);
+    background: var(--paper, #f5f7f7);
+  }
+
+  .bm-reference .bm-paper-title {
+    color: var(--navy, #08253f);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.65;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .bm-reference a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .bm-reference a:focus-visible {
+    outline: 3px solid #397d9e;
+    outline-offset: 4px;
+  }
+
+  .bm-reference .bm-paper-meta,
+  .bm-reference .bm-paper-links {
+    margin: 9px 0 0;
+    color: var(--muted, #60727d);
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+
+  .bm-reference .bm-paper-links a {
+    color: var(--navy, #08253f);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .bm-reference .bm-paper-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .bm-reference-list > .bm-reference { padding: 16px; }
+  }
+</style>
