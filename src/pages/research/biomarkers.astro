@@ -1,9 +1,7 @@
 ---
 import ResearchLayout from '../../layouts/ResearchLayout.astro';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
-
-// Update citation details here. Each technique selects its papers below.
+// Add each paper once here, even if multiple techniques cite it.
 const papers = {
   ugt2b17: {
     title: 'Noncanonical functions of UGT2B17 promote castration-resistant prostate cancer progression',
@@ -63,6 +61,11 @@ const papers = {
     pmid: '31760376',
   },
 };
+
+// ResearchLayout displays these papers once each, newest first, after Circular RNA.
+const selectedPublications = Object.values(papers).sort(
+  (a, b) => Number(b.year) - Number(a.year)
+);
 
 // Four main techniques. Publications appear immediately after each introduction.
 // Edit paragraphs inside each introduction array. Wrap words in **double asterisks** for bold.
@@ -129,11 +132,9 @@ const techniques = [
     { id: 'overview', label: 'Overview' },
     ...techniques.map(({ id, label }) => ({ id, label })),
     { id: 'circular-rna', label: 'Circular RNA' },
-    { id: 'clinical-relevance', label: 'From signal to insight' },
   ]}
-  publications={[]}
+  publications={selectedPublications}
 >
-  <!-- Retain the two conditional-rendering edits in ResearchLayout described in README.md. -->
   <section class="rd-section" id="overview" aria-labelledby="overview-heading">
     <p class="eyebrow">MOLECULAR PATHOLOGY</p>
     <h2 id="overview-heading">Four techniques for studying prostate cancer tissue.</h2>
@@ -225,23 +226,6 @@ const techniques = [
     </div>
   </section>
 
-  <section class="rd-section" id="clinical-relevance" aria-labelledby="relevance-heading">
-    <p class="eyebrow">FROM SIGNAL TO INSIGHT</p>
-    <h2 id="relevance-heading">When does a molecular change become a useful biomarker?</h2>
-    <p>
-      Finding a difference between tumor samples is a starting point. We ask whether
-      we can measure that difference reliably, whether it appears in independent
-      groups of patients and whether it helps answer a specific clinical question.
-    </p>
-    <ul class="rd-questions">
-      <li>Which molecular patterns distinguish one form of prostate cancer from another?</li>
-      <li>Do these patterns change as a tumor responds to treatment or develops resistance?</li>
-      <li>What can a blood sample tell us that a tissue biopsy alone cannot?</li>
-    </ul>
-    <a class="inline-link" href={`${base}publications/`}>
-      Explore more lab publications <span aria-hidden="true">↗</span>
-    </a>
-  </section>
 </ResearchLayout>
 
 <style>
